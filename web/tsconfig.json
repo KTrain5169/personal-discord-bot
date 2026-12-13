@@ -1,24 +1,17 @@
 {
-    "$schema": "https://json.schemastore.org/tsconfig",
-    "extends": "@seedcord/tsconfig/node",
-    "compilerOptions": {
-        "rootDir": "./",
-        "outDir": "./dist",
-        "types": ["node", "vite/client"],
-        "customConditions": ["workerd"],
-        "paths": {
-            "#src/*": ["./src/*"],
-            "#components/*": ["./src/components/*"],
-            "#plugins/*": ["./src/plugins/*"]
-        }
-    },
-    "include": [
-        "src/**/*.ts",
-        "eslint.config.ts",
-        "prettier.config.ts",
-        "seedcord.config.ts",
-        "cloudflare.config.ts",
-        ".cloudflare/types/index.d.ts"
-    ],
-    "exclude": ["node_modules", "dist"]
+  "extends": ["@seedcord/tsconfig/node", "./.void/tsconfig.json"],
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "rootDir": "./",
+    "outDir": "./dist",
+    "types": ["node", "void/env"],
+    "customConditions": ["workerd"],
+    "paths": {
+      "#src/*": ["./src/*"],
+      "#components/*": ["./src/components/*"],
+      "#plugins/*": ["./src/plugins/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "*.config.ts", ".cloudflare/types/index.d.ts", "env.ts"],
+  "exclude": ["node_modules", "dist"]
 }

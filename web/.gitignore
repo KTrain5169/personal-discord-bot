@@ -12,3 +12,10 @@ dist/
 .dev.vars*
 
 .DS_Store
+node_modules
+dist
+.void
+.wrangler
+.void-wrangler.jsonc
+.env
+.env.*

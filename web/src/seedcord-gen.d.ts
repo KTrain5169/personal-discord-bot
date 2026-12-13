@@ -6,10 +6,14 @@ import type Bot from './bot';
 // prettier-ignore
 declare module '@seedcord/http' {
     interface Core {
+        db: (typeof Bot)['db'];
+        kv: (typeof Bot)['kv'];
         uptime: (typeof Bot)['uptime'];
     }
     interface SlashRegistry {
         ping: { options: { detailed: { kind: 'boolean'; required: false } }; cache: 'cached' };
+        'time/calculate': { options: { time: { kind: 'string'; required: false } }; cache: 'cached' };
+        'time/manage/listzones': { options: {}; cache: 'cached' };
     }
     interface UserContextMenuRegistry {
 
